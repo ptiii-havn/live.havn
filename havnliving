@@ -1,0 +1,464 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, ArrowRight, MapPin, Home, Layers, Mail, Instagram, Linkedin, Quote, ArrowUpRight } from 'lucide-react';
+
+/* THE HYBRID BUILD
+  - Base: Original "Institutional" Look (Dark Green, Ivory, Structure)
+  - Features: New Philosophy, Projects, and Neighborhoods layouts (adapted to dark theme)
+  - FIX: Auto-injects Tailwind CSS for CodeSandbox compatibility
+*/
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle Scroll for Navbar styling
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // CRITICAL FIX: Inject Tailwind CSS script automatically
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = "https://cdn.tailwindcss.com";
+    script.async = true;
+    document.head.appendChild(script);
+
+    // Cleanup not strictly necessary for single page app, but good practice
+    return () => {
+      // document.head.removeChild(script); 
+    }
+  }, []);
+
+  // Colors based on brand guidelines
+  const colors = {
+    primaryGreen: '#1F4D3A',
+    black: '#000000',
+    gold: '#D4B473',
+    ivory: '#F7F7F2',
+    charcoal: '#1F1F1F',
+    warmGray: '#8A8A8A',
+  };
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  return (
+    <div className="min-h-screen w-full relative" style={{ backgroundColor: colors.ivory, color: colors.charcoal, fontFamily: "'Inter', sans-serif" }}>
+      {/* Font Injection */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-heading { fontFamily: 'Cormorant Garamond', serif; }
+        .font-body { fontFamily: 'Inter', sans-serif; }
+        .font-stats { fontFamily: 'Bebas Neue', sans-serif; }
+        
+        .image-hover-zoom {
+          transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .image-hover-zoom {
+          transform: scale(1.03);
+        }
+
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+      `}</style>
+
+      {/* Navigation (Original Style) */}
+      <nav 
+        className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'py-4 shadow-md' : 'py-6'}`}
+        style={{ backgroundColor: scrolled ? colors.primaryGreen : 'transparent' }}
+      >
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          {/* Logo */}
+          <div className="flex flex-col">
+            <span className={`font-stats text-3xl tracking-widest ${scrolled ? 'text-white' : 'text-white'}`}>
+              HAVN LIVING
+            </span>
+          </div>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex space-x-8 items-center">
+            {['The Standard', 'Projects', 'Neighborhoods', 'About', 'Contact'].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                className="font-body text-sm tracking-wide uppercase text-white hover:text-[#D4B473] transition-colors"
+              >
+                {item}
+              </a>
+            ))}
+            <button className="border border-[#D4B473] text-[#D4B473] px-6 py-2 text-sm uppercase tracking-wider hover:bg-[#D4B473] hover:text-black transition-all">
+              Consult
+            </button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <div className="md:hidden text-white cursor-pointer" onClick={toggleMenu}>
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </div>
+        </div>
+
+        {/* Mobile Menu Dropdown */}
+        {isMenuOpen && (
+          <div className="absolute top-full left-0 w-full bg-[#1F4D3A] p-6 flex flex-col space-y-6 md:hidden shadow-xl border-t border-[#D4B473]">
+            {['The Standard', 'Projects', 'Neighborhoods', 'About', 'Contact'].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                className="font-heading text-2xl text-white hover:text-[#D4B473]"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* 1. HERO SECTION (Original Style) */}
+      <header className="relative w-full h-screen flex items-center justify-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" 
+            alt="HAVN Architecture" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[#1F4D3A] opacity-70 mix-blend-multiply"></div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 text-center max-w-4xl px-6">
+          <p className="font-stats text-[#D4B473] text-xl md:text-2xl tracking-[0.2em] mb-4">
+            Affordable Luxury. Built with Intention.
+          </p>
+          <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-8">
+            The HAVN Standard
+          </h1>
+          <p className="font-body text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+            We design homes that honor the long view. Institutional quality, developer-grade materials, and design-led philosophy.
+          </p>
+          <div className="flex flex-col md:flex-row gap-4 justify-center">
+            <a href="#projects" className="bg-[#D4B473] text-[#1F4D3A] px-8 py-3 uppercase tracking-widest font-bold hover:bg-white transition-colors">
+              View Projects
+            </a>
+            <a href="#the-standard" className="border border-white text-white px-8 py-3 uppercase tracking-widest hover:bg-white hover:text-[#1F4D3A] transition-colors">
+              Our Philosophy
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* 2. THE HAVN STANDARD (Philosophy) 
+         - Layout: New (Editorial)
+         - Style: Original (Dark/Moody)
+      */}
+      <section id="the-standard" className="py-32 px-6 md:px-12 bg-[#1F1F1F]">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Text Block */}
+            <div className="lg:col-span-5 relative z-10">
+              <span className="text-[#D4B473] font-stats text-xl tracking-widest block mb-4">01 — Philosophy</span>
+              <h2 className="font-heading text-5xl md:text-7xl text-white leading-[1.1] mb-8">
+                Not just built. <br/>
+                <span className="italic font-light text-[#D4B473]">Curated for life.</span>
+              </h2>
+              <div className="w-12 h-[1px] bg-white/20 mb-8"></div>
+              <p className="font-body text-[#8A8A8A] text-lg leading-relaxed mb-8 font-light">
+                The HAVN Standard separates us from typical development. We don't chase trends; we build for longevity. Our homes prioritize materials over decoration, ensuring that your investment matures gracefully over time.
+              </p>
+              <a href="#about" className="group inline-flex items-center text-white font-body text-sm uppercase tracking-widest border-b border-white pb-1 hover:text-[#D4B473] hover:border-[#D4B473] transition-colors">
+                Read the Manifesto <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+              </a>
+            </div>
+
+            {/* Image Block with Offset */}
+            <div className="lg:col-span-7 relative">
+              <div className="relative aspect-[4/3] overflow-hidden border border-white/10">
+                 <img 
+                  src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop" 
+                  alt="Architectural Detail" 
+                  className="w-full h-full object-cover opacity-80"
+                />
+              </div>
+              {/* Floating Stat Card (Adapted to Dark Theme) */}
+              <div className="absolute -bottom-12 -left-12 bg-[#1F4D3A] p-8 hidden md:block border border-[#D4B473] max-w-xs shadow-2xl">
+                <p className="font-heading text-2xl italic text-white mb-2">"Quality is not an act, it is a habit."</p>
+                <p className="font-stats text-[#D4B473] tracking-widest text-sm">— Aristotelian Ethos</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PROJECTS (Portfolio) 
+         - Layout: New (Gallery Style)
+         - Style: Original (Ivory Background, not bright white)
+      */}
+      <section id="projects" className="py-32 bg-[#F7F7F2]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24">
+            <div>
+              <span className="text-[#1F4D3A] font-stats text-xl tracking-widest block mb-4">02 — Portfolio</span>
+              <h2 className="font-heading text-5xl md:text-6xl text-[#1F4D3A]">Selected Works</h2>
+            </div>
+            <div className="hidden md:block w-1/3 h-[1px] bg-[#1F4D3A]/10 mb-4"></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-20">
+            {[
+              { 
+                name: "The Rowan House", 
+                loc: "Memphis, TN", 
+                type: "Residential Restoration",
+                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2070&auto=format&fit=crop" 
+              },
+              { 
+                name: "Highland Lofts", 
+                loc: "Atlanta, GA", 
+                type: "New Development",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop" 
+              },
+              { 
+                name: "Cooper Revival", 
+                loc: "Memphis, TN", 
+                type: "Mixed Use",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" 
+              }
+            ].map((project, idx) => (
+              <div key={idx} className="group cursor-pointer">
+                <div className="relative overflow-hidden aspect-[3/4] mb-6 bg-[#E3EFEA]">
+                  <div className="absolute inset-0 bg-[#1F4D3A]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                  <img 
+                    src={project.img} 
+                    alt={project.name} 
+                    className="w-full h-full object-cover image-hover-zoom"
+                  />
+                  <div className="absolute bottom-6 left-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-4 group-hover:translate-y-0">
+                    <span className="bg-white text-[#1F4D3A] px-4 py-2 font-stats tracking-widest text-sm uppercase">View Project</span>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between items-start border-t border-[#1F4D3A]/20 pt-4">
+                  <div>
+                    <h3 className="font-heading text-3xl text-[#1F1F1F] italic group-hover:text-[#D4B473] transition-colors">{project.name}</h3>
+                    <p className="font-body text-[#8A8A8A] text-xs uppercase tracking-widest mt-1">{project.loc}</p>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-[#D4B473] opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. NEIGHBORHOODS 
+         - Layout: New (Split Screen) - This works perfectly with both styles
+      */}
+      <section id="neighborhoods" className="grid grid-cols-1 md:grid-cols-2 min-h-[80vh]">
+        {/* Memphis */}
+        <div className="relative group overflow-hidden h-96 md:h-auto">
+          <img 
+            src="https://images.unsplash.com/photo-1561298976-524b08709403?q=80&w=2070&auto=format&fit=crop" 
+            alt="Memphis"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-[#1F4D3A]/80 opacity-90 group-hover:opacity-40 transition-opacity duration-500"></div>
+          <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-12">
+            <MapPin className="text-[#D4B473] w-12 h-12 mb-6" />
+            <h3 className="font-heading text-5xl md:text-7xl text-white mb-4">Memphis</h3>
+            <p className="font-heading text-xl md:text-2xl text-[#F7F7F2] italic mb-8">"Soul and Structure"</p>
+            <button className="border border-white text-white px-8 py-3 uppercase tracking-widest text-xs hover:bg-white hover:text-[#1F4D3A] transition-colors">
+              Discover Memphis
+            </button>
+          </div>
+        </div>
+
+        {/* Atlanta */}
+        <div className="relative group overflow-hidden h-96 md:h-auto">
+          <img 
+            src="https://images.unsplash.com/photo-1579623253723-e18e19c11867?q=80&w=2071&auto=format&fit=crop" 
+            alt="Atlanta"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-[#1F1F1F]/80 opacity-90 group-hover:opacity-40 transition-opacity duration-500"></div>
+          <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-12">
+            <Layers className="text-[#D4B473] w-12 h-12 mb-6" />
+            <h3 className="font-heading text-5xl md:text-7xl text-white mb-4">Atlanta</h3>
+            <p className="font-heading text-xl md:text-2xl text-[#F7F7F2] italic mb-8">"Growth and Greenery"</p>
+            <button className="border border-white text-white px-8 py-3 uppercase tracking-widest text-xs hover:bg-white hover:text-[#1F1F1F] transition-colors">
+              Discover Atlanta
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. ABOUT / FOUNDER (Original Style) 
+          Reverted to the boxed, structured look from Version 2
+      */}
+      <section id="about" className="py-24 px-6 md:px-12 bg-white">
+        <div className="max-w-7xl mx-auto">
+          {/* Company Philosophy */}
+          <div className="max-w-4xl mx-auto text-center mb-24">
+            <Home className="w-12 h-12 text-[#1F4D3A] mx-auto mb-6" />
+            <h2 className="font-heading text-4xl md:text-5xl text-[#1F4D3A] mb-8">Built for the Long View</h2>
+            <p className="font-body text-[#1F1F1F] text-xl leading-relaxed mb-12">
+              "We believe that luxury isn't about excess; it's about intentionality. HAVN Living exists to bridge the gap between custom architectural homes and builder-grade developments. We bring taste, texture, and thought to every square foot."
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left border-t border-gray-200 pt-12">
+              <div>
+                <h4 className="font-stats text-2xl text-[#1F4D3A] mb-2">Intentional</h4>
+                <p className="font-body text-sm text-[#8A8A8A]">Every window placement and material choice serves a purpose.</p>
+              </div>
+              <div>
+                <h4 className="font-stats text-2xl text-[#1F4D3A] mb-2">Sustainable</h4>
+                <p className="font-body text-sm text-[#8A8A8A]">Smart home features and efficient envelopes reduce long-term costs.</p>
+              </div>
+              <div>
+                <h4 className="font-stats text-2xl text-[#1F4D3A] mb-2">Accessible</h4>
+                <p className="font-body text-sm text-[#8A8A8A]">High design shouldn't be reserved for the ultra-wealthy.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* FOUNDER SECTION - Original Structured Layout */}
+          <div className="bg-[#F7F7F2] p-8 md:p-16 border border-[#1F4D3A]/10">
+            <div className="flex flex-col md:flex-row gap-12 items-center">
+              
+              {/* Founder Image Placeholder */}
+              <div className="w-full md:w-5/12">
+                <div className="relative aspect-[4/5] bg-gray-200 overflow-hidden">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop" 
+                    alt="Porter Alexander Tynes, III" 
+                    className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+                  />
+                  <div className="absolute bottom-0 left-0 w-full bg-[#1F4D3A] h-2"></div>
+                </div>
+              </div>
+
+              {/* Founder Text */}
+              <div className="w-full md:w-7/12">
+                <Quote className="text-[#D4B473] w-12 h-12 mb-6 opacity-50" />
+                <h3 className="font-heading text-4xl md:text-5xl text-[#1F4D3A] mb-2">
+                  Porter Alexander Tynes, III
+                </h3>
+                <p className="font-stats text-[#D4B473] text-xl tracking-widest mb-8 uppercase">
+                  Founder & CEO
+                </p>
+                <div className="font-body text-[#1F1F1F] leading-relaxed space-y-6 text-lg">
+                  <p>
+                    With a vision to redefine the standard of living in the South, Porter founded HAVN Living on a simple premise: quality should not be a luxury reserved for the few. 
+                  </p>
+                  <p>
+                    Bringing a deep respect for architectural heritage and a forward-thinking approach to urban development, Porter leads HAVN with a focus on generational value. His philosophy is rooted in the belief that a home is more than a structure—it is the foundation of a life well-lived.
+                  </p>
+                  <p>
+                    Under his leadership, The HAVN Standard has become synonymous with integrity, separating true craftsmanship from the noise of the market.
+                  </p>
+                </div>
+                
+                {/* Signature Placeholder */}
+                <div className="mt-10 pt-8 border-t border-[#D4B473]/30">
+                  <p className="font-heading text-2xl italic text-[#1F4D3A] opacity-80">Porter A. Tynes III</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CONTACT (Original Style) */}
+      <section id="contact" className="py-24 px-6 md:px-12 bg-[#F7F7F2]">
+        <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 shadow-sm border-t-4 border-[#1F4D3A]">
+          <div className="text-center mb-10">
+            <h2 className="font-heading text-4xl text-[#1F4D3A] mb-4">Start the Conversation</h2>
+            <p className="font-body text-[#8A8A8A]">Interested in a HAVN home or partnership? Reach out.</p>
+          </div>
+          
+          <form className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block font-stats text-[#1F4D3A] mb-2 tracking-wide">Name</label>
+                <input type="text" className="w-full bg-[#F7F7F2] border-0 p-4 focus:ring-1 focus:ring-[#D4B473] outline-none transition-all" placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label className="block font-stats text-[#1F4D3A] mb-2 tracking-wide">Email</label>
+                <input type="email" className="w-full bg-[#F7F7F2] border-0 p-4 focus:ring-1 focus:ring-[#D4B473] outline-none transition-all" placeholder="jane@example.com" />
+              </div>
+            </div>
+            
+            <div>
+              <label className="block font-stats text-[#1F4D3A] mb-2 tracking-wide">Interest</label>
+              <select className="w-full bg-[#F7F7F2] border-0 p-4 focus:ring-1 focus:ring-[#D4B473] outline-none text-[#8A8A8A]">
+                <option>Buying a Home</option>
+                <option>Investment Opportunity</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-stats text-[#1F4D3A] mb-2 tracking-wide">Message</label>
+              <textarea rows="4" className="w-full bg-[#F7F7F2] border-0 p-4 focus:ring-1 focus:ring-[#D4B473] outline-none transition-all" placeholder="Tell us about your needs..."></textarea>
+            </div>
+
+            <button className="w-full bg-[#1F4D3A] text-white font-bold uppercase tracking-widest py-4 hover:bg-black transition-colors flex justify-center items-center gap-2">
+              Send Message <Mail className="w-4 h-4" />
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* FOOTER (Original Style - Dark) */}
+      <footer className="bg-[#1F1F1F] text-white py-16 px-6 border-t border-[#1F4D3A]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+          
+          <div className="col-span-1 md:col-span-2">
+            <span className="font-stats text-3xl tracking-widest block mb-6">HAVN LIVING</span>
+            <p className="font-body text-[#8A8A8A] max-w-sm mb-6">
+              Affordable luxury. Built with intention. <br/>
+              Developing the future of Memphis and Atlanta.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#" className="text-white hover:text-[#D4B473] transition-colors"><Instagram /></a>
+              <a href="#" className="text-white hover:text-[#D4B473] transition-colors"><Linkedin /></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-stats text-[#D4B473] text-xl mb-6">Sitemap</h4>
+            <ul className="space-y-3 font-body text-sm text-gray-400">
+              <li><a href="#the-standard" className="hover:text-white transition-colors">The Standard</a></li>
+              <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
+              <li><a href="#neighborhoods" className="hover:text-white transition-colors">Neighborhoods</a></li>
+              <li><a href="#about" className="hover:text-white transition-colors">Philosophy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-stats text-[#D4B473] text-xl mb-6">Contact</h4>
+            <ul className="space-y-3 font-body text-sm text-gray-400">
+              <li>info@havnliving.com</li>
+              <li>Memphis, TN</li>
+              <li>Atlanta, GA</li>
+            </ul>
+          </div>
+
+        </div>
+        <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/10 text-center md:text-left flex flex-col md:flex-row justify-between text-[#8A8A8A] text-xs font-body">
+          <p>&copy; {new Date().getFullYear()} HAVN Living. All rights reserved.</p>
+          <p>Designed with Intention.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
